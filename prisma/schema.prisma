@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AttendanceStatus {
+  REGISTERED
+  ATTENDED
+  CANCELLED
+}
+
+model Event {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  location    String?
+  startDate   DateTime
+  endDate     DateTime?
+  capacity    Int
+  isActive    Boolean   @default(true)
+
+  // Trazabilidad
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  attendances Attendance[]
+}
+
+model Participant {
+  id          Int       @id @default(autoincrement())
+  name        String
+  email       String    @unique
+  phone       String?
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  attendances Attendance[]
+}
+
+model Attendance {
+  id            Int              @id @default(autoincrement())
+  eventId       Int
+  participantId Int
+  registeredAt  DateTime         @default(now())
+  status        AttendanceStatus @default(REGISTERED)
+
+  event        Event       @relation(fields: [eventId], references: [id])
+  participant  Participant @relation(fields: [participantId], references: [id])
+
+  // Evitar doble registro al mismo evento
+  @@unique([eventId, participantId], name: "unique_event_participant")
+
+  @@index([eventId])
+  @@index([participantId])
+}

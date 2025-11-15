@@ -1,0 +1,19 @@
+{
+  "name": "eventia-core-api",
+  "version": "1.0.0",
+  "description": "Eventia Core API - Sistema de gestión de eventos, participantes y asistencia",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:integration": "jest --runInBand tests/integration",
+    "test:system": "jest --runInBand tests/system",
+    "lint": "eslint src tests",
+    "ci": "npm run lint && npm run test && echo OK"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
